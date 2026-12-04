@@ -2559,7 +2559,9 @@ export default function GradebookTable() {
       const groupId = col.gradebook_column_groups_id;
       const group = gradebookColumnGroups.find((g) => g.id === groupId);
       const groupName = group?.name ?? "Other";
-      const key = String(groupId);
+      // A column with no group yet (e.g. inserted after the backfill ran) is shown on its own,
+      // so ungrouped columns are not all folded into one collapsed "Other" group.
+      const key = groupId != null ? String(groupId) : `ungrouped-${col.id}`;
 
       if (!groups[key]) {
         groups[key] = { groupName: groupName, columns: [] };
